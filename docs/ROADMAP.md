@@ -21,6 +21,7 @@ Rollback and tamper rejection are covered by unit tests only.
 
 ## Next
 
+0. Choose a licence, and tag releases so users can pin `ref: v0.1.0`.
 1. Test on physical Android and iOS devices with a real HTTPS host.
 2. Independent security review.
 3. Remote UI with [`rfw`](https://pub.dev/packages/rfw), so screens can change.

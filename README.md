@@ -2,8 +2,10 @@
 
 Over-the-air updates for Flutter apps on Android, iOS and web.
 
-> **Early version (0.1.0).** Not published, not independently reviewed, and not
-> yet tried on a physical phone.
+Repository: <https://github.com/andymaking/airpatch>
+
+> **Early version (0.1.0).** On GitHub but not on pub.dev, not independently
+> reviewed, and not yet tried on a physical phone. No licence has been chosen.
 
 ## What it updates
 
@@ -21,8 +23,13 @@ code; see [docs/PLATFORMS.md](docs/PLATFORMS.md). Desktop is out of scope.
 ```yaml
 dependencies:
   airpatch:
-    path: path/to/packages/airpatch
+    git:
+      url: https://github.com/andymaking/airpatch.git
+      path: packages/airpatch
+      ref: 5d4bb11a0049c821455e2e53ae05a5af87b9836e
 ```
+
+Full walkthrough: [docs/INTEGRATION.md](docs/INTEGRATION.md).
 
 ```dart
 final airPatch = await initializeAirPatch(
@@ -47,7 +54,9 @@ final airPatch = await initializeAirPatch(
 
 ## Publish a patch (Android and iOS)
 
-Run these from the repository root with the Flutter 3.50.1 `dart`.
+In a clone of this repository, run these from its root with the Flutter 3.50.1
+`dart`. To use the tool without cloning, see
+[the integration guide](docs/INTEGRATION.md#2-install-the-command-line-tool).
 
 ```bash
 dart run packages/airpatch_cli/bin/airpatch.dart keygen --out .airpatch
@@ -103,6 +112,7 @@ adb reverse tcp:8787 tcp:8787
 
 ## Documentation
 
+- [Add it to an existing app](docs/INTEGRATION.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Platform support](docs/PLATFORMS.md)
 - [Formats, CLI and API](docs/PROTOCOL.md)

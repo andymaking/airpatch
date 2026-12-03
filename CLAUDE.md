@@ -10,10 +10,14 @@ and trademarks has not been checked).
 **Status:** 0.1.0 built for **Android, iOS and web only**. Mobile gets content
 patches; web gets deploy detection. Desktop is out of scope (see `spikes/`).
 
+Repository: <https://github.com/andymaking/airpatch> (public). Users install
+`packages/airpatch` from it by Git reference.
+
 ## Read first
 
 | Doc | Contents |
 |---|---|
+| [docs/INTEGRATION.md](docs/INTEGRATION.md) | Adding AirPatch to an existing app |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, update tiers, client lifecycle |
 | [docs/PLATFORMS.md](docs/PLATFORMS.md) | Per-platform feasibility, limits, store rules |
 | [docs/PROTOCOL.md](docs/PROTOCOL.md) | Manifest, server API, CLI, Dart API |
