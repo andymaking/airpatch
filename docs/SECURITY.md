@@ -19,6 +19,16 @@ devices, boot rollback.
   old patches still apply.
 - No independent security review.
 
+## Server
+
+**Built:** hashed passwords (PBKDF2) and API keys, CSRF and origin checks,
+host-only session cookies, rate limits on sign-in and lifetime passwords, app
+ownership, upload hash and size checks. The server holds no signing key.
+
+**Gaps:** lifetime passwords are shared secrets and a lifetime key has no
+limits, so use long random ones. No two-factor sign-in on admin, no email
+verification, no audit log, no download rate limit.
+
 ## Threats and required controls
 
 | Threat | Control |

@@ -1,0 +1,34 @@
+name: airpatch
+
+# Host networking (Linux only): the server listens on loopback and Caddy, on the
+# same host, is the only way in from outside.
+services:
+  airpatch:
+    build:
+      context: ../..
+      dockerfile: server/deploy/Dockerfile
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: "8080"
+      AIRPATCH_DATA: /data
+    volumes:
+      - data:/data
+
+  caddy:
+    image: caddy:2
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      AIRPATCH_DOMAIN: ${AIRPATCH_DOMAIN:?set AIRPATCH_DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  data:
+  caddy_data:
+  caddy_config:

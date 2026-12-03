@@ -1,0 +1,10 @@
+# Only the sources the image needs, and never secrets or data.
+*
+!packages/airpatch_protocol
+!packages/airpatch_cli
+!server
+**/.dart_tool
+**/build
+**/coverage
+**/.env
+server/data

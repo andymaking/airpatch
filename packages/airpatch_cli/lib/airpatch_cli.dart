@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:airpatch_protocol/airpatch_protocol.dart';
+import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 
 /// Writes `airpatch.key` and `airpatch.pub`; returns the public key.
@@ -86,4 +87,70 @@ Future<Manifest> publishPatch({
 void stampWebBuild(Directory build, String buildId) {
   File(p.join(build.path, 'airpatch-version.json'))
       .writeAsStringSync(jsonEncode({'buildId': buildId}));
+}
+
+/// Uploads one published patch from [site] to an AirPatch server.
+///
+/// [site] is the `--out` folder of [publishPatch]. The manifest goes last, so
+/// devices never see a patch whose files are missing.
+Future<void> pushPatch({
+  required Uri server,
+  required String apiKey,
+  required String appId,
+  required String releaseId,
+  required String channel,
+  required Directory site,
+}) async {
+  _checkName('app-id', appId);
+  _checkName('release', releaseId);
+  _checkName('channel', channel);
+  final host = server.host;
+  final local =
+      host == 'localhost' || host == '127.0.0.1' || host.endsWith('.localhost');
+  // The API key must not travel unencrypted.
+  if (server.scheme != 'https' && !(server.scheme == 'http' && local)) {
+    throw ArgumentError.value(server, 'server', 'must use https');
+  }
+  final latest = File(
+    p.join(site.path, appId, releaseId, channel, 'latest.json'),
+  );
+  if (!latest.existsSync()) {
+    throw ArgumentError.value(latest.path, 'dir', 'run `airpatch patch` first');
+  }
+  final envelope =
+      jsonDecode(latest.readAsStringSync()) as Map<String, dynamic>;
+  final manifest = Manifest.fromJson(
+    jsonDecode(utf8.decode(base64Decode(envelope['manifest'] as String)))
+        as Map<String, dynamic>,
+  );
+
+  final client = http.Client();
+  Future<void> put(List<String> path, File source) async {
+    final request =
+        http.Request(
+            'PUT',
+            server.replace(pathSegments: ['api', 'v1', 'apps', appId, ...path]),
+          )
+          ..followRedirects = false
+          ..headers['authorization'] = 'Bearer $apiKey'
+          ..bodyBytes = source.readAsBytesSync();
+    final response = await client
+        .send(request)
+        .timeout(const Duration(minutes: 2));
+    await response.stream.drain<void>();
+    if (response.statusCode != 201) {
+      throw HttpException(
+        'Upload refused (${response.statusCode}): ${path.join('/')}',
+      );
+    }
+  }
+
+  try {
+    for (final sha in {for (final f in manifest.files) f.sha256}) {
+      await put(['files', sha], File(p.join(site.path, appId, 'files', sha)));
+    }
+    await put(['releases', releaseId, channel, 'latest.json'], latest);
+  } finally {
+    client.close();
+  }
 }

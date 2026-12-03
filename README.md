@@ -112,6 +112,7 @@ adb reverse tcp:8787 tcp:8787
 
 ## Documentation
 
+- [Website, admin and patch hosting](server/README.md)
 - [Add it to an existing app](docs/INTEGRATION.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Platform support](docs/PLATFORMS.md)

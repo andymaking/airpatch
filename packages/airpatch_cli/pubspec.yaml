@@ -13,6 +13,7 @@ dependencies:
   airpatch_protocol:
     path: ../airpatch_protocol
   args: ^2.5.0
+  http: ^1.2.0
   path: ^1.9.0
 
 dev_dependencies:

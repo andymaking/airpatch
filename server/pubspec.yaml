@@ -1,0 +1,20 @@
+name: airpatch_server
+description: AirPatch website, admin dashboard and patch hosting.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  airpatch_protocol:
+    path: ../packages/airpatch_protocol
+  crypto: ^3.0.3
+  cryptography: ^2.7.0
+  shelf: ^1.4.0
+  sqlite3: ^3.0.0
+
+dev_dependencies:
+  airpatch_cli:
+    path: ../packages/airpatch_cli
+  test: ^1.25.0

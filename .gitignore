@@ -53,3 +53,7 @@ app.*.map.json
 
 # Machine-specific shell setup
 .bash
+
+# AirPatch server secrets and data
+.env
+server/data/

@@ -7,7 +7,9 @@ Scope: Android, iOS and web. Desktop was dropped on 2026-12-03.
 - Signed content patches with rollback, for Android and iOS
 - New-deploy detection and reload, for web
 - CLI: keys, patches, web stamp
-- Static hosting; no server code
+- Static hosting
+- Server: accounts, free packages, API keys, lifetime keys, admin subdomain,
+  patch upload and download (not yet deployed)
 
 Checked on 2026-12-03:
 

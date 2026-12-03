@@ -43,7 +43,8 @@ this SDK explicitly.
 ```
 
 `flutter test` covers one package at a time: run it in the root and
-`packages/airpatch`, and `dart test` in the two pure Dart packages.
+`packages/airpatch`, and `dart test` in the two pure Dart packages and in
+`server/`. The repository is public: secrets live only in `server/.env`.
 
 ## Layout
 
@@ -51,7 +52,8 @@ this SDK explicitly.
 packages/
   airpatch/            # Flutter plugin: io_client (mobile), web_client
   airpatch_protocol/   # Pure Dart: manifest, signing, boot state
-  airpatch_cli/        # keygen, patch, web-stamp
+  airpatch_cli/        # keygen, patch, push, web-stamp
+server/                # Website, admin subdomain, patch hosting (SQLite)
 lib/                   # Demo app
 spikes/                # Throwaway experiments
 ```
