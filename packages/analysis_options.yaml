@@ -1,0 +1,5 @@
+# Stops the packages inheriting the demo app's flutter_lints include, which
+# the pure Dart packages cannot resolve.
+analyzer:
+  language:
+    strict-casts: true

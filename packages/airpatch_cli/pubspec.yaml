@@ -1,0 +1,19 @@
+name: airpatch_cli
+description: Create keys and signed AirPatch patches for static hosting.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+executables:
+  airpatch:
+
+dependencies:
+  airpatch_protocol:
+    path: ../airpatch_protocol
+  args: ^2.5.0
+  path: ^1.9.0
+
+dev_dependencies:
+  test: ^1.25.0
